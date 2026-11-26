@@ -24,9 +24,11 @@ A coding agent resends its whole conversation to the model at every step, so mos
 
 **One OpenAI- and Anthropic-compatible port in front of vLLM, llama.cpp and MLX on your own NVIDIA GPUs or Apple silicon Mac.** A key per consumer with its usage, a live view of every GPU, and conversations kept on the replica that already holds their cache. Point Claude Code at it and the model names you choose are answered on your GPUs; the rest go to Anthropic on your own login. A per-key data guard swaps credentials for placeholders before a request leaves and restores them as the answer streams.
 
-<a href="https://github.com/Podwarden/lm-warden"><img src="https://raw.githubusercontent.com/Podwarden/lm-warden/main/assets/screenshots/demo-stats.gif" width="720" alt="LM Warden's Stats page under load: host VRAM, GPU utilisation, power draw and tokens per minute"></a>
+<a href="https://github.com/Podwarden/lm-warden"><img src="https://raw.githubusercontent.com/Podwarden/lm-warden/main/assets/screenshots/12-router-rules.jpg" width="830" alt="LM Warden's Claude Code router page: requests for claude-haiku models are answered by a local Qwen model, 1,981 answered locally (99%), every other Claude model goes to Anthropic"></a>
 
 On a seven-GPU box, a farm of Claude Code agents had 1,981 of its `claude-haiku*` requests answered by a local Qwen model, with no per-token bill ([how it works](https://github.com/Podwarden/lm-warden#claude-code-and-coding-agents-on-your-gpus)).
+
+<img src="assets/lmwarden-tokens-cached.webp" width="830" alt="LM Warden's tokens per second chart: prompt tokens split into cached and computed, cache hit 78% over the last hour, with completion tokens below">
 
 **[lmwarden.com](https://lmwarden.com)** · [Source](https://github.com/Podwarden/lm-warden) · [Mac app (beta)](https://lmwarden.com/download/mac)
 
@@ -35,8 +37,17 @@ On a seven-GPU box, a farm of Claude Code agents had 1,981 of its `claude-haiku*
 | Project | What it does | Get it |
 |---|---|---|
 | **[kvsig](https://github.com/Podwarden/kvsig)** | An open spec and library that recognises which conversation a stateless LLM request belongs to, from its content, so a gateway can route it to the server that holds its cache. | `pip install kvsig` · `npm install @kvsig/core` |
-| **leanprompt** | *Stop paying for the same prompt twice.* Skills that make the LLM apps your coding agent writes keep their prompts cacheable, so they cost less and answer faster, with a score taken from your provider's own usage numbers. | In development: [early access](mailto:info@podwarden.com) |
+| **[leanprompt](https://github.com/Podwarden/leanprompt)** | *Stop paying for the same prompt twice.* Skills that make the LLM apps your coding agent writes keep their prompts cacheable, so they cost less and answer faster, with a score taken from your provider's own usage numbers. | [Source](https://github.com/Podwarden/leanprompt) · pre-release |
 | **[chat-ui](https://github.com/Podwarden/chat-ui)** | A streaming chat UI for React that survives a page reload mid-answer and really stops the model on Stop, plus the backend contract it speaks. The chat in LM Warden. | [Live demo](https://podwarden.github.io/chat-ui/) · `npm install @podwarden/chat-ui` |
+
+<p align="center">
+  <a href="https://github.com/Podwarden/chat-ui">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Podwarden/chat-ui/main/docs/assets/tool-call-dark.png">
+      <img src="https://raw.githubusercontent.com/Podwarden/chat-ui/main/docs/assets/tool-call-light.png" width="640" alt="chat-ui showing a chat with an inline tool call: the get_weather call, its arguments and result, then the model's answer">
+    </picture>
+  </a>
+</p>
 
 ## Also from the team
 
