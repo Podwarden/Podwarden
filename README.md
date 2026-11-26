@@ -37,7 +37,7 @@ On a seven-GPU box, a farm of Claude Code agents had 1,981 of its `claude-haiku*
 | Project | What it does | Get it |
 |---|---|---|
 | **[kvsig](https://github.com/Podwarden/kvsig)** | An open spec and library that recognises which conversation a stateless LLM request belongs to, from its content, so a gateway can route it to the server that holds its cache. | `pip install kvsig` · `npm install @kvsig/core` |
-| **[leanprompt](https://github.com/Podwarden/leanprompt)** | *Stop paying for the same prompt twice.* Skills that make the LLM apps your coding agent writes keep their prompts cacheable, so they cost less and answer faster, with a score taken from your provider's own usage numbers. | [Source](https://github.com/Podwarden/leanprompt) · pre-release |
+| **[leanprompt](https://github.com/Podwarden/leanprompt)** | *Get more from every LLM call your app makes.* Skills that teach your coding agent to make the app's prompts cacheable, cut dead weight, stop wasted output and speed up first tokens, without changing the answers, with a score taken from your provider's own usage numbers. By the LM Warden Team. | [Source](https://github.com/Podwarden/leanprompt) · pre-release |
 | **[chat-ui](https://github.com/Podwarden/chat-ui)** | A streaming chat UI for React that survives a page reload mid-answer and really stops the model on Stop, plus the backend contract it speaks. The chat in LM Warden. | [Live demo](https://podwarden.github.io/chat-ui/) · `npm install @podwarden/chat-ui` |
 
 <p align="center">
